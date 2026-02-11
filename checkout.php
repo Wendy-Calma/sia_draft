@@ -1,6 +1,14 @@
 <?php
-include "includes/db.php";
+ob_start();
 session_start();
+include "includes/db.php";
+
+// THE GATEKEEPER: Check if user session exists
+if (!isset($_SESSION['username'])) {
+    // If not logged in, send to index or login page with a message
+    header("Location: index.php?error=login_required");
+    exit();
+}
 
 if (!isset($_SESSION['user_id'])) {
     die("You must be logged in to checkout.");

@@ -59,10 +59,12 @@ if (isset($_GET["edit"], $_POST["update_category"])) {
                         <label for="cat_title">Add Category</label>
                         <input type="text" class="form-control" name="cat_title" id="">
                     </div>
+                    <br>
                     <div class="form-group">
                         <input class="btn btn-primary" type="submit" name="submit" value="Add Category">
                     </div>
                 </form>
+                <br>
                 <span><?php echo $error_message; ?></span>
                 <form action="" method="POST">
                     <?php

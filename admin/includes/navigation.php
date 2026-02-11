@@ -1,155 +1,113 @@
-<!-- Navigation -->
-<nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-    <!-- Brand and toggle get grouped for better mobile display -->
-    <div class="navbar-header">
-        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
+<!-- Top Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark admin-navbar">
+    <div class="container-fluid px-4">
+        
+        <!-- Brand -->
+        <a class="navbar-brand" href="index.php">
+            <i class="bi bi-speedometer2 me-2"></i>AUF Shop Admin
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminTopNav">
+            <span class="navbar-toggler-icon"></span>
         </button>
-        <a class="navbar-brand" href="index.php">CMS Admin</a>
-    </div>
-    <!-- Top Menu Items -->
-    <ul class="nav navbar-right top-nav">
-        <li><a href="../index.php">Home Page</a></li>
-        <li class="dropdown">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-envelope"></i> <b class="caret"></b></a>
-            <ul class="dropdown-menu message-dropdown">
-                <li class="message-preview">
-                    <a href="#">
-                        <div class="media">
-                            <span class="pull-left">
-                                <img class="media-object" src="http://placehold.it/50x50" alt="">
-                            </span>
-                            <div class="media-body">
-                                <h5 class="media-heading">
-                                    <strong>John Smith</strong>
-                                </h5>
-                                <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
-                                <p>Lorem ipsum dolor sit amet, consectetur...</p>
-                            </div>
-                        </div>
+
+        <div class="collapse navbar-collapse" id="adminTopNav">
+            <!-- Right Side -->
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-2">
+                    <a class="nav-link" href="../index.php">
+                        <i class="bi bi-house-door me-1"></i>View Site
                     </a>
                 </li>
-                <li class="message-footer">
-                    <a href="#">Read All New Messages</a>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-1"></i>
+                        <?php echo isset($_SESSION['username']) ? htmlspecialchars($_SESSION['username']) : 'Admin'; ?>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="profile.php">
+                                <i class="bi bi-person me-2"></i>Profile
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider" style="border-color: rgba(255,255,255,0.2);"></li>
+                        <li>
+                            <a class="dropdown-item" href="../includes/logout.php">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
                 </li>
             </ul>
-        </li>
-        <li class="dropdown">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-bell"></i> <b class="caret"></b></a>
-            <ul class="dropdown-menu alert-dropdown">
-                <li>
-                    <a href="#">Alert Name <span class="label label-default">Alert Badge</span></a>
-                </li>
-                <li>
-                    <a href="#">Alert Name <span class="label label-primary">Alert Badge</span></a>
-                </li>
-                <li>
-                    <a href="#">Alert Name <span class="label label-success">Alert Badge</span></a>
-                </li>
-                <li>
-                    <a href="#">Alert Name <span class="label label-info">Alert Badge</span></a>
-                </li>
-                <li>
-                    <a href="#">Alert Name <span class="label label-warning">Alert Badge</span></a>
-                </li>
-                <li>
-                    <a href="#">Alert Name <span class="label label-danger">Alert Badge</span></a>
-                </li>
-                <li class="divider"></li>
-                <li>
-                    <a href="#">View All</a>
-                </li>
-            </ul>
-        </li>
-        <li class="dropdown">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> <?php echo $_SESSION['username'] ?> <b class="caret"></b></a>
-            <ul class="dropdown-menu">
-                <li>
-                    <a href="profile.php"><i class="fa fa-fw fa-user"></i> Profile</a>
-                </li>
-                <li>
-                    <a href="#"><i class="fa fa-fw fa-envelope"></i> Inbox</a>
-                </li>
-                <li>
-                    <a href="#"><i class="fa fa-fw fa-gear"></i> Settings</a>
-                </li>
-                <li class="divider"></li>
-                <li>
-                    <a href="../includes/logout.php"><i class="fa fa-fw fa-power-off"></i> Log Out</a>
-                </li>
-            </ul>
-        </li>
-    </ul>
-    <!-- Sidebar Menu Items - These collapse to the responsive navigation menu on small screens -->
-    <div class="collapse navbar-collapse navbar-ex1-collapse">
-        <ul class="nav navbar-nav side-nav">
-            <li class="active">
-                <a href="index.php"><i class="fa fa-fw fa-dashboard"></i> Dashboard</a>
-            </li>
-            <li>
-                <a href="javascript:;" data-toggle="collapse" data-target="#posts-dropdown">
-                    <i class="fa fa-fw fa-arrows-v"></i> Posts <i class="fa fa-fw fa-caret-down"></i>
-                </a>
-                <ul id="posts-dropdown" class="collapse">
-                    <li>
-                        <a href="posts.php?source=add_post">Add Post</a>
-                    </li>
-                    <li>
-                        <a href="posts.php">View Posts</a>
-                    </li>
-                </ul>
-            </li>
-            <li>
-                <a href="categories.php">
-                    <i class="fa fa-fw fa-wrench"></i> Categories
-                </a>
-            </li>
-
-            <li>
-                <a href="comments.php">
-                    <i class="fa fa-fw fa-file"></i> Comments
-                </a>
-            </li>
-
-            <li>
-                <a href="javascript:;" data-toggle="collapse" data-target="#users-dropdown">
-                    <i class="fa fa-fw fa-arrows-v"></i> Users <i class="fa fa-fw fa-caret-down"></i>
-                </a>
-                <ul id="users-dropdown" class="collapse">
-                    <li>
-                        <a href="users.php?source=add_user">Add User</a>
-                    </li>
-                    <li>
-                        <a href="users.php">View Users</a>
-                    </li>
-                </ul>
-            </li>
-
-            <!-- SIA: Added Products Tab -->
-            <li>
-                <a href="javascript:;" data-toggle="collapse" data-target="#products-dropdown">
-                    <i class="fa fa-fw fa-arrows-v"></i> Products <i class="fa fa-fw fa-caret-down"></i>
-                </a>
-                <ul id="products-dropdown" class="collapse">
-                    <li>
-                        <a href="products.php?source=add_product">Add Product</a>
-                    </li>
-                    <li>
-                        <a href="products.php">View Products</a>
-                    </li>
-                </ul>
-            </li>
-
-            <!-- SIA: Added Orders Tab -->
-            <li>
-                <a href="orders.php">
-                    <i class="fa fa-fw fa-wrench"></i> Orders
-                </a>
-            </li>
-        </ul>
+        </div>
     </div>
-    <!-- /.navbar-collapse -->
 </nav>
+
+<!-- Sidebar Navigation -->
+<div class="admin-sidebar">
+    <nav class="nav flex-column">
+        <a class="nav-link active" href="index.php">
+            <i class="bi bi-speedometer2"></i>Dashboard
+        </a>
+
+        <!-- Posts Dropdown -->
+        <a class="nav-link" data-bs-toggle="collapse" data-bs-target="#postsCollapse" role="button" aria-expanded="false">
+            <i class="bi bi-file-text"></i>Posts
+            <i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <div class="collapse" id="postsCollapse">
+            <a class="nav-link" href="posts.php?source=add_post">
+                <i class="bi bi-plus-circle"></i>Add Post
+            </a>
+            <a class="nav-link" href="posts.php">
+                <i class="bi bi-list-ul"></i>View Posts
+            </a>
+        </div>
+
+        <a class="nav-link" href="categories.php">
+            <i class="bi bi-folder"></i>Categories
+        </a>
+
+        <a class="nav-link" href="comments.php">
+            <i class="bi bi-chat-left-text"></i>Comments
+        </a>
+
+        <!-- Users Dropdown -->
+        <a class="nav-link" data-bs-toggle="collapse" data-bs-target="#usersCollapse" role="button" aria-expanded="false">
+            <i class="bi bi-people"></i>Users
+            <i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <div class="collapse" id="usersCollapse">
+            <a class="nav-link" href="users.php?source=add_user">
+                <i class="bi bi-person-plus"></i>Add User
+            </a>
+            <a class="nav-link" href="users.php">
+                <i class="bi bi-list-ul"></i>View Users
+            </a>
+        </div>
+
+        <!-- Products Dropdown -->
+        <a class="nav-link" data-bs-toggle="collapse" data-bs-target="#productsCollapse" role="button" aria-expanded="false">
+            <i class="bi bi-box-seam"></i>Products
+            <i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <div class="collapse" id="productsCollapse">
+            <a class="nav-link" href="products.php?source=add_product">
+                <i class="bi bi-plus-circle"></i>Add Product
+            </a>
+            <a class="nav-link" href="products.php">
+                <i class="bi bi-list-ul"></i>View Products
+            </a>
+        </div>
+
+        <a class="nav-link" href="orders.php">
+            <i class="bi bi-cart-check"></i>Orders
+        </a>
+        
+    </nav>
+</div>
+
+<!-- Main Content Wrapper -->
+<div id="page-wrapper" class="admin-content">

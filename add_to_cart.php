@@ -2,7 +2,8 @@
 include "includes/db.php";
 session_start();
 
-if (isset($_SESSION['user_id']) and isset($_GET['p_id'])) {
+if (isset($_GET['p_id'])) {
+
     $product_id = mysqli_real_escape_string($connection, $_GET['p_id']);
 
     if (!isset($_SESSION['cart'])) {
@@ -19,7 +20,7 @@ if (isset($_SESSION['user_id']) and isset($_GET['p_id'])) {
     exit();
 
 } else {
-    header("Location: index.php");
+    header("Location: products.php");
     exit();
 }
 ?>

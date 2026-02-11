@@ -1,0 +1,12 @@
+2026-02-10 02:17:56 - POST data: Array
+(
+    [username] => wendy
+    [password] => wendy123
+    [login] => 
+)
+
+Attempting login for: wendy
+Rows found: 1
+DB Password: wexHDf/g1Bwjo, Input: wendy123
+Password verified: NO
+Wrong password

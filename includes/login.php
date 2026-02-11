@@ -3,42 +3,38 @@ include "db.php";
 session_start();
 
 if (isset($_POST['login'])) {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
+    $username = mysqli_real_escape_string($connection, $_POST['username']);
+    $password = mysqli_real_escape_string($connection, $_POST['password']);
 
-    $username = mysqli_real_escape_string($connection, $username);
-    $password = mysqli_real_escape_string($connection, $password);
+    if (empty($username) || empty($password)) {
+        header("Location: ../index.php");
+        exit();
+    }
 
     $query = "SELECT * FROM users WHERE user_name='$username'";
     $select_user_query = mysqli_query($connection, $query);
+    
     if (!$select_user_query) {
         die("Query Failed: " . mysqli_error($connection));
     }
 
-
-    if (empty($username) || empty($password)) {
-        header("Location: ../index.php");
-    } else {
-        while ($Row = mysqli_fetch_array($select_user_query)) {
-            $user_id = $Row['user_id'];
-            $user_role = $Row['user_role'];
-            $user_name = $Row['user_name'];
-            $user_firstname = $Row['user_firstname'];
-            $user_lastname = $Row['user_lastname'];
-            $user_password = $Row['user_password'];
-
-            // Engrypt Password.
-            $password = crypt($user_password, $password);
-
-            if ($username === $user_name || $password === $user_password) {
-                $_SESSION['username'] = $user_name;
-                $_SESSION['firstname'] = $user_firstname;
-                $_SESSION['lastname'] = $user_lastname;
-                $_SESSION['role'] = $user_role;
-                header("Location: ../admin/index.php");
-            } else {
-                header("Location: ../index.php");
-            }
+    if (mysqli_num_rows($select_user_query) > 0) {
+        $row = mysqli_fetch_assoc($select_user_query);
+        
+        // Simple password check (since your DB stores plain text passwords)
+        if ($password === $row['user_password']) {
+            $_SESSION['user_id'] = $row['user_id'];
+            $_SESSION['username'] = $row['user_name'];
+            $_SESSION['firstname'] = $row['user_firstname'];
+            $_SESSION['lastname'] = $row['user_lastname'];
+            $_SESSION['role'] = $row['user_role']; // This will be 'Admin'
+            
+            header("Location: ../admin/index.php");
+            exit();
         }
     }
+    
+    header("Location: ../index.php");
+    exit();
 }
+?>

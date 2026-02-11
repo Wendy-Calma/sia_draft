@@ -1,0 +1,29 @@
+body {
+    background-color: #FFF6F4;
+}
+
+.navbar {
+    background-color: #EE4D2D !important;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: white !important;
+}
+
+.btn-primary {
+    background-color: #EE4D2D;
+    border-color: #EE4D2D;
+}
+
+.btn-primary:hover {
+    background-color: #D73211;
+    border-color: #D73211;
+}
+
+.price {
+    color: #EE4D2D;
+    font-weight: bold;
+    font-size: 18px;
+}
+

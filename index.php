@@ -6,17 +6,12 @@ include "includes/navigation.php";
 ?>
 
 <!-- Page Content -->
-<div class="container">
-
+<div class="container mt-4">
     <div class="row">
 
         <!-- Blog Entries Column -->
-        <div class="col-md-8">
+        <div class="col-lg-8 col-md-7 mb-4">
 
-            <!-- <h1 class="page-header">
-                Page Heading
-                <small>Secondary Text</small>
-            </h1> -->
             <?php
             $query = "SELECT * FROM posts WHERE post_status='Published'";
             $fetch_data = mysqli_query($connection, $query);
@@ -34,38 +29,47 @@ include "includes/navigation.php";
                     $post_status = $Row['post_status'];
                     $post_content = substr($Row['post_content'], 0, 270) . "...";
                     ?>
-                    <!-- Blog Post -->
-                    <h2>
-                        <a href="post.php?p_id=<?php echo $post_id ?>"><?php echo $post_title ?></a>
-                    </h2>
-                    <p class="lead">
-                        by <a href="index.php"><?php echo $post_author ?></a>
-                    </p>
-                    <p><span class="glyphicon glyphicon-time"></span> Posted on <?php echo $post_date ?></p>
-                    <hr>
-                    <a href="post.php?p_id=<?php echo $post_id ?>">
-                        <img class="img-responsive" src="images/<?php echo $post_image ?>" alt="">
-                    </a>
-                    <hr>
-                    <p><?php echo $post_content ?></p>
-                    <a class="btn btn-primary" href="post.php?p_id=<?php echo $post_id ?>">Read More <span class="glyphicon glyphicon-chevron-right"></span></a>
-                    <hr>
+                    
+                    <!-- Blog Post Card -->
+                    <div class="card mb-4 border-0 shadow-sm">
+                        <a href="post.php?p_id=<?php echo $post_id ?>">
+                            <img class="card-img-top" src="images/<?php echo $post_image ?>" alt="<?php echo $post_title ?>">
+                        </a>
+                        <div class="card-body">
+                            <h2 class="card-title">
+                                <a href="post.php?p_id=<?php echo $post_id ?>" class="text-decoration-none text-dark">
+                                    <?php echo $post_title ?>
+                                </a>
+                            </h2>
+                            <p class="text-muted small">
+                                by <a href="index.php" class="text-decoration-none"><?php echo $post_author ?></a>
+                            </p>
+                            <p class="text-muted small">
+                                <i class="bi bi-clock"></i> Posted on <?php echo $post_date ?>
+                            </p>
+                            <p class="card-text"><?php echo $post_content ?></p>
+                            <a class="btn btn-primary" href="post.php?p_id=<?php echo $post_id ?>">
+                                Read More <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
 
-            <?php
+                    <?php
                 }
             } ?>
 
         </div>
 
+        <!-- Sidebar Column -->
+        <?php include "includes/sidebar.php"; ?>
 
-        <?php
-        include "includes/sidebar.php"
-        ?>
     </div>
     <!-- /.row -->
 
-    <hr>
-    <?php
-    /* Page Footer */
-    include "includes/footer.php"
-    ?>
+</div>
+<!-- /.container -->
+
+<?php
+/* Page Footer */
+include "includes/footer.php";
+?>

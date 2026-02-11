@@ -16,15 +16,16 @@ if (isset($_POST['update_profile'], $_SESSION['username'])) {
     // $post_image_temp = $_FILES['post_image']['tmp_name'];
     // move_uploaded_file($post_image_temp, "../images/$post_image");
 
-    // Update a User.
-    $query = "UPDATE users SET ";
-    $query .= "user_firstname='$user_firstname', ";
-    $query .= "user_lastname='$user_lastname', ";
-    $query .= "user_role='$user_role', ";
-    $query .= "user_name='$user_username', ";
-    $query .= "user_password='$user_password', ";
-    $query .= "user_email='$user_email' ";
-    $query .= "WHERE user_name='$the_user_name'";
+    if (isset($_POST['update_user'])) {
+        $query = "UPDATE users SET ";
+        $query .= "user_firstname='$user_firstname', ";
+        $query .= "user_lastname='$user_lastname', ";
+        $query .= "user_role='$user_role', ";
+        $query .= "user_name='$user_username', ";
+        $query .= "user_password='$user_password', ";
+        $query .= "user_email='$user_email' ";
+        $query .= "WHERE user_name='$the_user_name'";
+    }
 
     $update_user_query = mysqli_query($connection, $query);
     if (!$update_user_query) {

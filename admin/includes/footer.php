@@ -1,39 +1,42 @@
 </div>
-<!-- /#wrapper -->
+    <!-- /#page-wrapper / admin-content -->
 
-<!-- jQuery -->
-<script src="js/jquery.js"></script>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- Bootstrap Core JavaScript -->
-<script src="js/bootstrap.min.js"></script>
+    <!-- jQuery (if needed for legacy code) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-<!-- CKEditor 5 JavaScript -->
-<script>
-    ClassicEditor
-        .create(document.querySelector('#editor')).then(editor => {
-            editor.editing.view.change(writer => {
-                writer.setStyle('min-height', '200px', editor.editing.view.document.getRoot());
+    <script>
+        // Custom sidebar dropdown toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all collapse triggers in sidebar
+            const collapseLinks = document.querySelectorAll('.admin-sidebar [data-bs-toggle="collapse"]');
+            
+            collapseLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get target collapse element
+                    const targetId = this.getAttribute('data-bs-target');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    // Toggle the collapse
+                    if (targetElement) {
+                        const bsCollapse = new bootstrap.Collapse(targetElement, {
+                            toggle: true
+                        });
+                    }
+                    
+                    // Rotate chevron icon
+                    const chevron = this.querySelector('.bi-chevron-down');
+                    if (chevron) {
+                        chevron.style.transform = targetElement.classList.contains('show') ? 'rotate(0deg)' : 'rotate(180deg)';
+                    }
+                });
             });
-            window.editor = editor;
-        })
-        .catch(error => {
-            console.error(error);
         });
-</script>
-
-<!-- Select all check box JavaScript -->
-<script>
-    function selectAll(source) {
-        // Get all checkboxes in the table
-        var checkboxes = document.querySelectorAll('#viewposts input[type="checkbox"]');
-
-        // Set the "checked" property of each checkbox to the value of the "Select All" checkbox
-        for (var i = 0; i < checkboxes.length; i++) {
-            checkboxes[i].checked = source.checked;
-        }
-    }
-</script>
+    </script>
 
 </body>
-
 </html>

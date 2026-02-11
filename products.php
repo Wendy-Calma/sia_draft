@@ -1,43 +1,55 @@
-<?php include "includes/db.php"; ?>
-<?php include "includes/header.php"; ?>
-<?php include "includes/navigation.php"; ?>
+<?php 
+include "includes/db.php"; 
+include "includes/header.php"; 
+include "includes/navigation.php"; 
+?>
 
-<table class="table table-bordered table-hover">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Product</th>
-            <th>Description</th>
-            <th>Price</th>
-            <th>Stock</th>
-            <th>Date</th>
-        </tr>
-    </thead>
-    <tbody>
+<div class="container mt-4">
+
+    <!-- Success Message -->
+    <?php if(isset($_GET['status']) && $_GET['status'] == "added"): ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            Product added to cart successfully!
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
+
+    <div class="row">
+
         <?php
         $query = "SELECT * FROM products";
-        $fetch_posts_data = mysqli_query($connection, $query);
-        while ($Row = mysqli_fetch_assoc($fetch_posts_data)) {
+        $result = mysqli_query($connection, $query);
 
-            $product_id = $Row['product_id'];
-            $product_name = $Row['name'];
-            $product_desc = $Row['description'];
-            $product_price = $Row['price'];
-            $product_quantity = $Row['stock_quantity'];
-            $product_date = date('Y-m-d');;
+        while ($row = mysqli_fetch_assoc($result)) {
 
-            echo "<tr>
-                    <td>$product_id</td>
-                    <td>$product_name</td>
-                    <td>$product_desc</td>
-                    <td>PHP $product_price</td>
-                    <td>$product_quantity</td>
-                    <td>$product_date</td>
-                    <td><a class='btn btn-primary' href='add_to_cart.php?p_id=$product_id'>Add to Cart</a></td>
-                </tr>";
+            $product_id = $row['product_id'];
+            $product_name = $row['name'];
+            $product_desc = $row['description'];
+            $product_price = $row['price'];
+            $product_quantity = $row['stock_quantity'];
+
+            echo "
+            <div class='col-md-4 mb-4'>
+                <div class='card h-100 shadow-sm'>
+                    <div class='card-body d-flex flex-column'>
+                        <h5 class='card-title'>$product_name</h5>
+                        <p class='card-text text-muted'>$product_desc</p>
+                        <p class='fw-bold text-danger'>₱ $product_price</p>
+                        <p class='text-muted'>Stock: $product_quantity</p>
+
+                        <div class='mt-auto'>
+                            <a class='btn btn-primary w-100' href='add_to_cart.php?p_id=$product_id'>
+                                Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            ";
         }
         ?>
-    </tbody>
-</table>
+
+    </div>
+</div>
 
 <?php include "includes/footer.php"; ?>
